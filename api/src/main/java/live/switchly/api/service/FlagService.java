@@ -1,3 +1,4 @@
+
 package live.switchly.api.service;
 
 import live.switchly.api.exception.ConflictException;
@@ -22,13 +23,21 @@ public class FlagService {
     }
 
     public Flag create(UUID projectId, String key, String name, String description) {
-        Project project = projectService.getById(projectId);  // 404 if it doesn't exist
+        Project project = projectService.getById(projectId);
 
         if (flagRepository.existsByProjectIdAndKey(projectId, key)) {
             throw new ConflictException("A flag with key '" + key + "' already exists in this project");
         }
 
-        Flag flag = new Flag(UUID.randomUUID(), project.getOrganizationId(), project.getId(), key, name, description, false);
+        Flag flag = new Flag(
+                UUID.randomUUID(),
+                project.getOrganizationId(),
+                project.getId(),
+                key,
+                name,
+                false
+        );
+
         return flagRepository.save(flag);
     }
 
@@ -38,7 +47,7 @@ public class FlagService {
     }
 
     public List<Flag> getAllForProject(UUID projectId) {
-        projectService.getById(projectId);  // 404 if it doesn't exist
+        projectService.getById(projectId);
         return flagRepository.findByProjectId(projectId);
     }
 
