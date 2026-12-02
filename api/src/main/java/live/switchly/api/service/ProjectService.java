@@ -7,6 +7,7 @@ import live.switchly.api.model.Project;
 import live.switchly.api.repository.EnvironmentRepository;
 import live.switchly.api.repository.ProjectRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Comparator;
 import java.util.List;
@@ -28,7 +29,7 @@ public class ProjectService {
         this.projectRepository = projectRepository;
         this.environmentRepository = environmentRepository;
     }
-
+    @Transactional
     public Project create(UUID organizationId, String name) {
         Organization organization = organizationService.getById(organizationId);  // 404 if it doesn't exist
         Project project = projectRepository.save(new Project(UUID.randomUUID(), organization.getId(), name));
